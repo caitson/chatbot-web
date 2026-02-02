@@ -1,0 +1,10 @@
+<div [ngClass]="showbgColor ? 'search-box' : 'search-rex'">
+  <form action="">
+    <input type="text" name="search" [ngClass]="textAlignLeft ? 'plhldr-align-rigth' : 'plhldr-align-left'" id="srch" placeholder="Entrez votre recherche..." (input)="searchItem($event)">
+    <button type="submit" *ngIf="showBtSearch">
+      <button class="btn-next" mat-icon-button (click)="addCount()">
+        <mat-icon>wrap_text</mat-icon>
+      </button>
+    </button>
+  </form>
+</div>

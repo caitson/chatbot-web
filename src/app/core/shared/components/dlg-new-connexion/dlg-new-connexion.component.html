@@ -1,0 +1,52 @@
+<div class="qr-code-dialog">
+  <h4 mat-dialog-title>Nova ligação</h4>
+  <mat-dialog-content>
+    <div class="input-field">
+      <mat-form-field appearance="outline">
+        <mat-select (selectionChange)="onSessionSelected($event)">
+          @for (session of sessionList?.data; track session) {
+          <mat-option [value]="session">{{session.instance_key}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+    @if (!selectedSession.phone_connected) {
+    <ng-container *ngIf="qrCodeState$ | async as state">
+      <div class="input-field">
+        <!-- <div class="loading" *ngIf="state.isLoading">
+          <mat-spinner diameter="50"></mat-spinner>
+          <p>Gerando QR Code...</p>
+        </div> -->
+
+        <div *ngIf="!state.isLoading && state.qrCodeUrl" class="qr-code">
+          @if (state.qrCodeUrl === '') {
+            <img src="public/img/qrcode.jpg" alt="QR Code" class="qr-image">
+          }@else {
+             <img [src]="state.qrCodeUrl" alt="QR Code" class="qr-image">
+          }
+          <p class="instruction">Escaneie este QR Code com o WhatsApp</p>
+        </div>
+
+        <div *ngIf="!state.isLoading && state.error" class="error">
+          <mat-icon color="warn">error</mat-icon>
+          <p>{{ state.error }}</p>
+        </div>
+      </div>
+    </ng-container>
+    }@else {
+      <div class="info-buld">
+         <!-- <img src="public/img/qr-success.jpg" alt="QR Code" class="qr-image"> -->
+         <img src="/img/qr-success.jpg" alt="QR Code" class="qr-image">
+      </div>
+
+    }
+
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="annular()">Cancelar</button>
+    <button mat-raised-button color="default" [disabled]="isLoading" (click)="registrar()">
+      Concluído
+    </button>
+  </mat-dialog-actions>
+</div>

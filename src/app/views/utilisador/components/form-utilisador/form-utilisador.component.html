@@ -1,0 +1,154 @@
+<mat-toolbar>
+  <span>{{authSerivice.form.controls['id'].value ? "Modifier l'utilisateur" : "Nouvel utilisateur"}}</span>
+  <span class="fill-remaining-space"></span>
+  <!-- <button (click)="onClose()"><mat-icon>clear</mat-icon></button> -->
+  <button (click)="onClose()"><mat-icon>clear</mat-icon></button>
+</mat-toolbar>
+<div class="form-body">
+<form [formGroup]="authSerivice.form" class="normal-form" (submit)="onSubmit()">
+
+  <div class="custom-option">
+
+    <div class="groupe">
+      <input type="hidden" formControlName="id">
+      <div class="inpit-with">
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Nom"}}</mat-label>
+          <input formControlName="firstName" matInput placeholder="Nom" required>
+          <mat-error *ngIf="authSerivice.form.get('firstName')?.errors && authSerivice.form.get('firstName')?.dirty || authSerivice.form.get('firstName')?.touched">
+            <span *ngIf="authSerivice.form.get('firstName')?.errors?.['required']" >
+              Field first name is mandatory.
+           </span>
+           <span *ngIf="authSerivice.form.get('firstName')?.errors?.['minlength']" >
+            Minimum 2 characters required.
+           </span>
+          </mat-error>
+
+        </mat-form-field>
+      </div>
+      <div class="inpit-with padding-left-15">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Prenom"}}</mat-label>
+          <input formControlName="lastName" matInput placeholder="Prenom" type="text">
+          <mat-error *ngIf="authSerivice.form.get('lastName')?.errors && authSerivice.form.get('lastName')?.dirty || authSerivice.form.get('lastName')?.touched">
+            <span *ngIf="authSerivice.form.get('lastName')?.errors?.['required']" >
+              Field last name is mandatory.
+           </span>
+           <span *ngIf="authSerivice.form.get('lastName')?.errors?.['minlength']" >
+            Minimum 2 characters required.
+           </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="groupe">
+      <div class="inpit-with">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Username"}}</mat-label>
+          <input formControlName="username" matInput placeholder="Username"
+            [readonly]="authSerivice.form.controls['id'].value === userData?.id">
+          <mat-error>Invalid Username.</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="inpit-with padding-left-15 align">
+        <mat-checkbox formControlName="isPermanent"  style="padding-top: 1px;">Utilisation permanente</mat-checkbox>
+        <mat-radio-group formControlName="enabled"  style="padding-top: 5px;" [disabled]="authSerivice.form.controls['id'].value === userData?.id">
+          <mat-radio-button [value]="true">Activer</mat-radio-button>
+          <mat-radio-button [value]="false">Désactiver</mat-radio-button>
+        </mat-radio-group>
+     </div>
+    </div>
+
+    <div class="groupe">
+      <div class="inpit-with">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Email"}}</mat-label>
+          <input formControlName="email" matInput placeholder="Email"
+            [readonly]="authSerivice.form.controls['id'].value === userData?.id">
+          <mat-error *ngIf="authSerivice.form.get('email')?.errors && authSerivice.form.get('email')?.dirty || authSerivice.form.get('email')?.touched">
+            <span *ngIf="authSerivice.form.get('email')?.errors?.['required']" >
+               Field email is mandatory.
+            </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="inpit-with padding-left-15">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Password"}}</mat-label>
+          <input formControlName="password" matInput placeholder="Password" [type]="showPassowrd ? 'text' : 'password'"
+            [readonly]="authSerivice.form.controls['id'].value === userData?.id">
+            <mat-icon matSuffix
+            color="primary"
+            class="eye"
+            (click)="showPassowrd = !showPassowrd">
+            {{ showPassowrd ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+          <mat-error *ngIf="authSerivice.form.get('password')?.errors && authSerivice.form.get('email')?.dirty || authSerivice.form.get('password')?.touched">
+            <span *ngIf="authSerivice.form.get('password')?.errors?.['required']" >
+               Field password is mandatory.
+            </span>
+            <span *ngIf="authSerivice.form.get('password')?.errors?.['minlength']" >
+              Minimum 4 characters required.
+           </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="groupe">
+      <div class="inpit-with">
+       <mat-form-field appearance="outline">
+          <mat-label>{{"Type"}}</mat-label>
+          <mat-select formControlName="type" placeholder="Type">
+            <mat-option value="">Sélectionnez le type d'utilisateur</mat-option>
+            <ng-container>
+              <mat-option value="Interne">{{"Interne"}}</mat-option>
+              <mat-option value="Externe">{{"Externe"}}</mat-option>
+            </ng-container>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="inpit-with padding-left-15">
+      <mat-form-field appearance="outline">
+        <mat-label>{{"Filiale"}}</mat-label>
+        <mat-select formControlName="filiale" placeholder="Filiale">
+          <mat-option value="">Sélectionnez le filiale</mat-option>
+          <ng-container>
+            <mat-option value="Orange">{{"Orange"}}</mat-option>
+            <mat-option value="OML">{{"Orange Mali"}}</mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      </div>
+    </div>
+    <div class="groupe">
+      <div class="inpit-with">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Role"}}</mat-label>
+          <mat-select formControlName="role" placeholder="Profil" [disabled]="authSerivice.form.controls['id'].value === userData?.id">
+            <mat-option value="">Sélectionnez le profil d'utilisateur</mat-option>
+            <ng-container>
+              <mat-option value="Admin">{{"Admin"}}</mat-option>
+              <mat-option value="User">{{"User"}}</mat-option>
+            </ng-container>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="inpit-with padding-left-15">
+        <mat-form-field appearance="outline">
+          <mat-label>{{"Téléphone"}}</mat-label>
+          <input formControlName="phoneNumber" matInput placeholder="Téléphone">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div style="text-align: right">
+    <button *ngIf="!authSerivice.form.controls['id'].value"  style="margin-right: 10px; width: 25%" color="cancelar" (click)="clearForm()"
+         mat-flat-button [disabled]="!authSerivice.form.dirty">Reset</button>
+    <button mat-raised-button color="primary" type="submit" color="orange" style="background-color: #ec811d !important; width: 25%" [disabled]="!authSerivice.form.valid">Submit</button>
+  </div>
+</form>
+</div>

@@ -1,0 +1,373 @@
+
+.router-outlet {
+  width: 100%;
+  // margin: 5px 10px;
+  height: calc(100vh - 65px);
+  // display: flex;
+  // justify-content: center;
+  // align-items: center;
+  // font-size: 2rem;
+  // color: lightgray;
+}
+
+.outlet {
+  width: 100%;
+  /* max-height: 100vh */
+  min-height: 100vh;
+}
+
+mat-toolbar {
+  max-height: 4em;
+}
+
+mat-sidenav {
+  /* margin: 16px; */
+  /* width: 250px; */
+  width: 275px;
+  border-right: none;
+  background: var(--bg-menu-admin);
+  color: var(--text-color-menu-admin);
+  /* border-radius: 10px; */
+  padding: 16px;
+  text-align: center;
+}
+
+.menu {
+  width: 275px;
+  border-right: none;
+  background: #ff7900;
+  color: white;
+  padding: 16px;
+  text-align: center;
+}
+
+.aling-menu {
+  display: flex;
+}
+
+.sidenav-open {
+  width: 275px;
+  padding: 16px;
+}
+
+.sidenav-close {
+  padding: 0px 5px;
+  .menu-global .first
+  h2, h4, p {
+    display: none;
+  }
+
+ mat-divider {
+    display: none;
+  }
+
+  .menu-button {
+    padding: 0px 10px;
+    display: inline;
+  }
+
+  .menu-button mat-icon {
+    margin-right: 0px !important;
+  }
+
+  .sub-menu {
+    margin-left: 0px;
+  }
+
+  .menu-global .first {
+    margin-top: 0em !important;
+  }
+
+  .more{
+    color: #ff7900;
+    margin-left: 0%;
+  }
+
+}
+
+.sidenav-close .menu-global .profile
+h2, h4, p {
+  display: none;
+}
+
+.sidenav-close h2, h4, p {
+  display: none;
+}
+
+.sidenav-close .menu-global img {
+  width: 35px;
+  height: 35px;
+}
+
+.sidenav-close mat-divider {
+  display: none;
+}
+
+.sidenav-close .menu-button {
+  padding: 0px 10px;
+  display: inline;
+}
+
+.sidenav-close .menu-button mat-icon {
+  margin-right: 0px !important;
+}
+
+.sidenav-close .sub-menu {
+  margin-left: 0px;
+}
+
+.sidenav-close .menu-global .first {
+  margin-top: 0em !important;
+}
+
+.sidenav-close .more{
+  color: #ff7900;
+  margin-left: 0%;
+}
+
+.collapse-sidenav {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  cursor: pointer;
+}
+
+.menu-global {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.is-active{
+  transition: .2s;
+  background-color: #6f00ff;
+  color: white !important;
+  text-decoration: none;
+}
+
+.sub-is-active {
+  transition: .2s;
+  color: white !important;
+  text-decoration: none;
+  background-color: #6f00ff;
+}
+
+.menu-button .more {
+  color: white;
+}
+
+.more {
+  color: #ff7900;
+  margin-left: 80%;
+}
+
+.sub-menu {
+  margin-left: 20px;
+}
+
+.menu-global .first {
+  margin-top: 1.3em;
+}
+
+mat-sidenav img:hover {
+  cursor: pointer;
+}
+
+.content {
+  /* height: calc(100vh - 98px); */
+  /* height: 90vh;
+  margin-left: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 2rem;
+  color: lightgray; */
+}
+
+.content-footer {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  min-height: 12em;
+  background-color: #ff7900;
+}
+
+.mat-toolbar-row, .mat-toolbar-single-row {
+  padding: 0px 0px;
+}
+
+mat-sidenav-container {
+  /* height: calc(100vh - 65px); */
+  height: 100%;
+}
+
+.menu-button {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 1rem;
+}
+
+.menu-button span {
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.menu-button mat-icon {
+  /* margin-right: 8px; */
+  margin-right: 15px;
+  /* margin-bottom: 5px; */
+}
+
+.avatar {
+  margin-top: 16px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ffff;
+  margin-bottom: 10px;
+}
+
+.name {
+  margin-top: 8px;
+  font-weight: bold;
+  margin: 0px;
+}
+
+.menu-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 1em;
+}
+
+.menu-header button {
+  margin-right: 5.5px;
+}
+
+.name h4 {
+  margin: 0px;
+}
+
+.mnu {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.designation {
+  font-size: .7rem;
+  font-weight: 100;
+  color: #ffff;
+}
+
+mat-divider {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* Customer border of logo */
+
+.profile {
+  margin-top: 1.3em;
+  z-index: 1;
+}
+
+.profile img {
+  margin-top: 16px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ffff;
+  margin-bottom: 10px;
+}
+
+.image-onli img {
+  margin-top: 16px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ffff;
+  margin-bottom: 10px;
+}
+
+/* .profile img::before {
+  -webkit-animation: 2.5s blow 0s linear infinite;
+  animation: 2.5s blow 0s linear infinite;
+  position: absolute;
+  content: '';
+  width: 65px;
+  height: 65px;
+  top: 31px !important;
+  margin: 0 auto;
+  border-radius: 50%;
+  z-index: 0;
+}
+@-webkit-keyframes blow {
+  0% {
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+  100% {
+    box-shadow: 0 0 0 20px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+}
+@keyframes blow {
+  0% {
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+  100% {
+    box-shadow: 0 0 0 20px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    -webkit-transform: scale3d(1, 1, 0.5);
+    transform: scale3d(1, 1, 0.5);
+ }
+} */
+
+.profile-text {
+  padding: 5px 0px;
+  position: relative;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.profile-text > a {
+  color: white !important;
+  width: 100%;
+  padding: 6px 30px;
+  background: rgba(0, 0, 0, 0.5);
+  display: block;
+  white-space: nowrap;
+}
+
+.profile-text > a:after {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}

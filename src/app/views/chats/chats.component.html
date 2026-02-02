@@ -1,0 +1,23 @@
+<div class="chat-frame">
+  <div class="side-panel" [class.collapsed]="isMobileView && selectedContact">
+    <!-- <app-user-profile></app-user-profile> -->
+    <app-contact-list [selectedContact]="selectedContact" (contactSelected)="selectContact($event)">
+    </app-contact-list>
+  </div>
+
+  <div class="content" *ngIf="selectedContact; else noContactSelected">
+    <button *ngIf="isMobileView" mat-icon-button class="back-button" (click)="onBackToContacts()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <app-message-list [contact]="selectedContact"></app-message-list>
+    <app-message-input [contact]="selectedContact"></app-message-input>
+  </div>
+
+  <ng-template #noContactSelected>
+    <div class="no-contact">
+      <mat-icon class="icon">forum</mat-icon>
+      <h2>Select a contact to start chatting</h2>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,298 @@
+.instances-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+
+  .full-width {
+    width: 100%;
+  }
+
+  input[type="submit"] {
+    background-color: #ffaf66;
+    margin-top: 15px;
+    color: #fff;
+    border: 2px solid transparent;
+    padding: 0.5em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.4s;
+    width: 100%;
+  }
+
+  input[type="submit"]:hover {
+    border-radius: 3px;
+  }
+}
+
+button[mat-icon-button] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ou especificamente para o spinner */
+.mat-spinner {
+  margin: 0 auto;
+}
+
+/* Se a classe white já existe, ajuste também */
+.white.mat-spinner {
+  margin: 0 auto;
+}
+
+.actions{
+  display: flex;
+  gap: 6px;
+}
+
+
+.filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  .refresh-btn {
+    margin-left: auto;
+  }
+}
+
+.instances-list {
+  background-color: white;
+  border-radius: 8px;
+  padding: 0;
+  margin-bottom: 20px;
+  max-height: 600px;
+  overflow-y: auto;
+
+  .no-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #757575;
+
+    mat-icon {
+      font-size: 48px;
+      height: 48px;
+      width: 48px;
+      margin-bottom: 16px;
+      color: #bdbdbd;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+
+  .instance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 80px;
+  }
+
+  .instance-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s;
+    min-height: 80px;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      display: flex;
+    }
+  }
+
+  .instance-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0; // Permite que o texto quebre corretamente
+  }
+
+  .instance-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 16px;
+    background-color: #e3f2fd;
+    color: #2196f3;
+
+    &.vinculated {
+      background-color: #e8f5e9;
+      color: #4caf50;
+    }
+
+    mat-icon {
+      font-size: 28px;
+      height: 28px;
+      width: 28px;
+    }
+  }
+
+  .instance-details {
+    flex: 1;
+    min-width: 0; // Permite que o texto quebre corretamente
+
+    .instance-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: #212121;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .instance-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #757575;
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        mat-icon {
+          font-size: 14px;
+          height: 14px;
+          width: 14px;
+        }
+      }
+    }
+  }
+
+  .status-badge {
+    margin: 0 16px;
+
+    .mat-chip {
+      font-weight: 500;
+      min-height: 24px;
+      font-size: 12px;
+    }
+  }
+
+  .instance-actions {
+    .delete-action {
+      color: #f44336;
+
+      mat-icon {
+        color: #f44336;
+      }
+    }
+  }
+}
+
+.counters {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  margin-top: 20px;
+
+  .counter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .counter-label {
+      font-size: 12px;
+      color: #757575;
+      margin-bottom: 4px;
+    }
+
+    .counter-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: #212121;
+
+      &.vinculated-counter {
+        color: #4caf50;
+      }
+
+      &.not-vinculated-counter {
+        color: #f44336;
+      }
+    }
+  }
+}
+
+// Estilos responsivos
+@media (max-width: 768px) {
+  .instances-container {
+    padding: 10px;
+  }
+
+  .instance-item {
+    flex-wrap: wrap;
+
+    .instance-info {
+      flex: 100%;
+      margin-bottom: 12px;
+    }
+
+    .status-badge {
+      order: 3;
+      margin-left: 64px; // Alinha com o conteúdo
+    }
+
+    .instance-actions {
+      order: 2;
+      margin-left: auto;
+    }
+  }
+
+  .instance-meta {
+    flex-direction: column;
+    gap: 8px !important;
+  }
+
+  .counters {
+    justify-content: space-around;
+  }
+}
+
+// Scrollbar personalizada
+.instances-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.instances-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.instances-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.instances-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

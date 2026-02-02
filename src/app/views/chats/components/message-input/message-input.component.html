@@ -1,0 +1,15 @@
+<div class="message-input">
+  <mat-form-field appearance="outline" class="full-width">
+    <button mat-icon-button matPrefix>
+      <mat-icon>attach_file</mat-icon>
+    </button>
+    <input
+      matInput
+      placeholder="Write your message..."
+      [(ngModel)]="messageText"
+      (keydown.enter)="onKeyPress($event)">
+    <button mat-icon-button matSuffix (click)="sendMessage()">
+      <mat-icon>send</mat-icon>
+    </button>
+  </mat-form-field>
+</div>

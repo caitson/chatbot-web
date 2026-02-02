@@ -1,0 +1,54 @@
+.qr-code-dialog {
+  min-width: 300px;
+  max-width: 400px;
+
+  .qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // padding: 20px;
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .qr-code {
+      text-align: center;
+
+      .qr-image {
+        min-width: 250px;
+        min-height: 250px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        background: white;
+      }
+
+      .instruction {
+        margin-top: 15px;
+        color: #666;
+        font-size: 14px;
+      }
+    }
+
+    .error {
+      text-align: center;
+      color: #f44336;
+      padding: 20px;
+      width: 100%;
+
+      mat-form-field {
+        width: 100%;
+        margin-top: 15px;
+      }
+
+      mat-icon {
+        font-size: 48px;
+        height: 48px;
+        width: 48px;
+        margin-bottom: 10px;
+      }
+    }
+  }
+}

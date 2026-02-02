@@ -1,0 +1,37 @@
+<div class="qr-code-dialog">
+  <h4 mat-dialog-title>Nova Sessão</h4>
+
+  <mat-dialog-content>
+    <ng-container>
+      <div class="qr-container">
+
+        <div class="input-field">
+          <!-- <mat-icon color="warn">error</mat-icon>
+          <p>{{ state.error }}</p> -->
+          <form [formGroup]="chatbotService.formNewSession" class="env-form">
+            <mat-form-field appearance="outline">
+              <!-- <mat-label>Digita a sua chave</mat-label> -->
+              <input matInput placeholder="Ex. Maria-bot" formControlName="key">
+            </mat-form-field>
+
+            <!-- <mat-form-field appearance="outline">
+              <input matInput placeholder="Ex. d0122a66-18a3-432d-b63f-4772b190dd72" value="{{env.TOKEN}}" readonly formControlName="token">
+            </mat-form-field> -->
+          </form>
+
+        </div>
+      </div>
+    </ng-container>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="annular()">Cancelar</button>
+    <button mat-raised-button color="default" [disabled]="isLoading" (click)="registrar()">
+      <ng-container *ngIf="!isLoading">
+        Registrar
+      </ng-container>
+      <ng-container *ngIf="isLoading">
+        <mat-spinner diameter="30" class="white"></mat-spinner>
+      </ng-container>
+    </button>
+  </mat-dialog-actions>
+</div>

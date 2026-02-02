@@ -1,0 +1,38 @@
+<div class="profile" [class.expanded]="isExpanded">
+  <div class="wrap">
+    <img
+      [src]="user.avatar"
+      [class]="user.status"
+      alt="user.name"
+      (click)="toggleStatusOptions()">
+
+    <p>{{ user.name }}</p>
+
+    <button mat-icon-button (click)="toggleExpand()">
+      <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <app-status-options
+      *ngIf="showStatusOptions"
+      [currentStatus]="user.status"
+      (statusSelected)="setStatus($event)">
+    </app-status-options>
+  </div>
+
+  <div class="expanded-details" *ngIf="isExpanded">
+    <mat-form-field appearance="outline">
+      <mat-icon matPrefix>facebook</mat-icon>
+      <input matInput [(ngModel)]="user.socialMedia.facebook">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-icon matPrefix>twitter</mat-icon>
+      <input matInput [(ngModel)]="user.socialMedia.twitter">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-icon matPrefix>instagram</mat-icon>
+      <input matInput [(ngModel)]="user.socialMedia.instagram">
+    </mat-form-field>
+  </div>
+</div>

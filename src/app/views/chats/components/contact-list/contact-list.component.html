@@ -1,0 +1,35 @@
+<div class="search">
+  <!-- <mat-form-field appearance="outline">
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput placeholder="Search contacts..." [(ngModel)]="searchQuery">
+  </mat-form-field>
+</div> -->
+
+<mat-nav-list class="contacts">
+  <mat-list-item
+    *ngFor="let contact of filteredContacts"
+    [class.active]="selectedContact?.id === contact.id"
+    (click)="selectContact(contact)">
+    <img matListAvatar [src]="contact.avatar" [class]="contact.status" alt="contact.name">
+
+    <div matLine class="meta" *ngIf="!isMobileView">
+      <span class="name">{{ contact.name }}</span>
+      <!-- <span class="preview">{{ contact.lastMessage }}</span> -->
+    </div>
+
+    <!-- <div matLine class="time" *ngIf="!isMobileView">
+      {{ contact.lastMessageTime | date:'shortTime' }}
+    </div> -->
+  </mat-list-item>
+</mat-nav-list>
+
+<!-- <div class="bottom-bar">
+  <button mat-button>
+    <mat-icon>person_add</mat-icon>
+    <span>Add contact</span>
+  </button>
+  <button mat-button>
+    <mat-icon>settings</mat-icon>
+    <span>Settings</span>
+  </button>
+</div> -->

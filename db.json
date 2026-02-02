@@ -1,0 +1,297 @@
+{
+
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Caitson",
+      "lastName": "Canpintam",
+      "username": "caitson",
+      "email": "caitson@orange-sonatel.com",
+      "password": "12345",
+      "filiale": "Orange",
+      "enabled": true,
+      "phoneNumber": "955190656",
+      "isPermanent": false,
+      "type": "Interne",
+      "role": "Admin",
+      "token": "caitson-dlmsqffqsdf"
+    },
+    {
+      "id": 2,
+      "firstName": "Mussa",
+      "lastName": "Djaura",
+      "username": "mussa",
+      "email": "mussa@orange-sonatel.com",
+      "password": "12345",
+      "filiale": "Orange",
+      "enabled": true,
+      "phoneNumber": "955195558",
+      "isPermanent": false,
+      "type": "Interne",
+      "role": "User",
+      "token": "mussa-dlmsqffqsdf"
+    },
+    {
+      "id": 3,
+      "firstName": "Mamadou",
+      "lastName": "Doumbuya",
+      "username": "mamadou",
+      "email": "mamadou.doumbuya@orange-sonatel.com",
+      "password": "123456",
+      "filiale": "OML",
+      "enabled": true,
+      "phoneNumber": "00223965555",
+      "isPermanent": "",
+      "type": "Interne",
+      "role": "Admin",
+      "token": ""
+    }
+  ],
+
+  "profil": [
+    {
+      "id": 1,
+      "label": "Admin",
+      "description": "L'Admin sont responsables de la gestion de lapplication. Ils peuvent créer, modifier ou supprimer des compte.",
+      "icon": "assets/img/user.png",
+      "etat": false,
+      "roles": [
+        {
+          "id": 1,
+          "nom": "add_user",
+          "description": "Description",
+          "etat": false
+        },
+        {
+          "id": 2,
+          "nom": "update_user",
+          "description": "Description update_user",
+          "etat": false
+        },
+        {
+          "id": 3,
+          "nom": "delete user",
+          "description": "Description delete use",
+          "etat": false
+        },
+        {
+          "id": 4,
+          "nom": "search_user",
+          "description": "Description search_user",
+          "etat": true
+        },
+        {
+          "id": 5,
+          "nom": "detail_user",
+          "description": "Description detail_user",
+          "etat": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Superviseurs",
+      "description": "Les Superviseurs sont responsables de la gestion de lapplication. Ils peuvent créer, modifier ou supprimer des comptes utilisateur, définir des autorisations et des rôles, et configurer les paramètres.",
+      "icon": "assets/img/user.png",
+      "etat": true,
+      "roles": [
+        {
+          "id": 1,
+          "nom": "add_user",
+          "description": "Description",
+          "etat": false
+        },
+        {
+          "id": 2,
+          "nom": "update_user",
+          "description": "Description update_user",
+          "etat": true
+        },
+        {
+          "id": 3,
+          "nom": "delete user",
+          "description": "Description delete use",
+          "etat": false
+        },
+        {
+          "id": 4,
+          "nom": "search_user",
+          "description": "Description search_user",
+          "etat": true
+        },
+        {
+          "id": 5,
+          "nom": "detail_user",
+          "description": "Description detail_user",
+          "etat": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Utilisateurs",
+      "description": "Les Utilisateurs sont responsables de la gestion de lapplication. Ils peuvent créer, modifier ou supprimer des comptes utilisateur, définir des autorisations et des rôles, et configurer.",
+      "icon": "assets/img/user.png",
+      "etat": false,
+      "roles": [
+        {
+          "id": 1,
+          "nom": "add_user",
+          "description": "Description",
+          "etat": true
+        },
+        {
+          "id": 2,
+          "nom": "update_user",
+          "description": "Description update_user",
+          "etat": false
+        },
+        {
+          "id": 3,
+          "nom": "delete user",
+          "description": "Description delete use",
+          "etat": false
+        },
+        {
+          "id": 4,
+          "nom": "search_user",
+          "description": "Description search_user",
+          "etat": true
+        },
+        {
+          "id": 5,
+          "nom": "detail_user",
+          "description": "Description detail_user",
+          "etat": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Agent",
+      "description": "Les Agents sont responsables de la gestion de lapplication. Ils peuvent créer, modifier ou supprimer des comptes utilisateur",
+      "icon": "assets/img/user.png",
+      "etat": true,
+      "roles": [
+        {
+          "id": 1,
+          "nom": "add_user",
+          "description": "Description",
+          "etat": false
+        },
+        {
+          "id": 2,
+          "nom": "update_user",
+          "description": "Description update_user",
+          "etat": false
+        },
+        {
+          "id": 3,
+          "nom": "delete user",
+          "description": "Description delete use",
+          "etat": false
+        },
+        {
+          "id": 4,
+          "nom": "search_user",
+          "description": "Description search_user",
+          "etat": true
+        },
+        {
+          "id": 5,
+          "nom": "detail_user",
+          "description": "Description detail_user",
+          "etat": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Test",
+      "description": "Les Test sont responsables de la gestion de lapplication.",
+      "icon": "assets/img/user.png",
+      "etat": false,
+      "roles": [
+        {
+          "id": 1,
+          "nom": "add_user",
+          "description": "Description",
+          "etat": true
+        },
+        {
+          "id": 2,
+          "nom": "update_user",
+          "description": "Description update_user",
+          "etat": true
+        },
+        {
+          "id": 3,
+          "nom": "delete user",
+          "description": "Description delete use",
+          "etat": false
+        },
+        {
+          "id": 4,
+          "nom": "search_user",
+          "description": "Description search_user",
+          "etat": false
+        },
+        {
+          "id": 5,
+          "nom": "detail_user",
+          "description": "Description detail_user",
+          "etat": false
+        }
+      ]
+    }
+  ],
+
+  "languages": [
+    {
+      "countryName": "English",
+      "countryCode": "en-EN",
+      "currencyCode": "EN"
+    },
+    {
+      "countryName": "French",
+      "countryCode": "fr-FR",
+      "currencyCode": "FR"
+    },
+    {
+      "countryName": "Portugues",
+      "countryCode": "pt-PT",
+      "currencyCode": "PT"
+    }
+  ],
+
+  "menu-admin": [
+    {
+      "icon": "dashboard",
+      "label": "Inicio",
+      "routing": "/dashboard",
+      "enabled": true,
+      "subImtem": []
+    },
+    {
+      "icon": "local_library",
+      "label": "Clicente",
+      "routing": "/cliente",
+      "enabled": true,
+      "subImtem": []
+    },
+    {
+      "icon": "contact_support",
+      "label": "Support",
+      "routing": "/ajuda",
+      "enabled": true,
+      "subImtem": []
+    },
+    {
+      "icon": "update",
+      "label": "Hisotrico",
+      "routing": "/historico",
+      "enabled": true,
+      "subImtem": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<mat-sidenav-container>
+  <mat-sidenav #sidenav mode="side" opened [position]="'start'"
+    [ngClass]="sidenav.opened ? 'sidenav-open' : 'sidenav-close'">
+    <div class="menu-global">
+      <div [ngClass]="sidenav.opened ? 'profile' : 'image-onli'">
+        <h5 *ngIf="sidenav.opened">ChatBot</h5>
+        <img class="mat-elevation-z2" src="chatbot.png" alt="user">
+        <h4 class="name">{{userInfo.firstName}} {{userInfo.lastName}}</h4>
+        <p class="designation">{{userInfo.email}}</p>
+        <mat-divider></mat-divider>
+        <mat-nav-list *ngFor="let item of menuItems">
+          <button mat-button class="menu-button"
+            [ngClass]="{'is-active': item.routing ? router.isActive(item.routing, true) : false}"
+            (click)="onItemSelected(item)" *ngIf="item.enabled">
+            <mat-icon>{{item.icon}}</mat-icon>
+            <span *ngIf="sidenav.opened">{{item.label}}</span>
+            <!-- <mat-icon class="more" [@indicatorRotate]="expanded ? 'expanded': 'collapsed'"
+              *ngIf="item.subImtem.length> 0">expand_more</mat-icon> -->
+          </button>
+          <!-- <div *ngIf="expanded" class="sub-menu">
+            <mat-nav-list *ngFor="let item of item.subImtem" [@openClose]="expanded ? 'open' : 'closed'">
+              <button mat-button class="menu-button" [routerLink]="item.link" [routerLinkActive]="'sub-is-active'">
+                <mat-icon>{{item.faIcon}}</mat-icon>
+                <span *ngIf="sidenav.opened">{{item.label}}</span>
+              </button>
+            </mat-nav-list>
+          </div> -->
+        </mat-nav-list>
+      </div>
+
+      <button mat-button class="menu-button" (click)="logout()">
+        <mat-icon>power_settings_new</mat-icon>
+        <span *ngIf="sidenav.opened">Se deconnecter</span>
+      </button>
+
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <div class="outlet">
+      <mat-toolbar class="menu-header">
+        <div class="mnu">
+          <button mat-icon-button (click)="animateSidenav()">
+            <mat-icon>{{sidenav.opened ? 'close' : 'menu'}}</mat-icon>
+          </button>
+          <h2>{{pageSelected | uppercase}}</h2>
+        </div>
+        <!-- <div class="actions">
+          <button mat-icon-button color="default" class="btn-new-session" (click)="newSession()">
+            <mat-icon>add</mat-icon>
+          </button>
+          <button mat-icon-button color="default" class="btn-new-session" (click)="newConnexion()">
+            <mat-icon>done_all</mat-icon>
+          </button>
+        </div> -->
+
+      </mat-toolbar>
+      <div [@routerAdmin] class="router-outlet">
+        <router-outlet #outlet="outlet" (activate)="getPg(outlet)"></router-outlet>
+      </div>
+    </div>
+    <div class="content-footer">
+      <app-admin-footer></app-admin-footer>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

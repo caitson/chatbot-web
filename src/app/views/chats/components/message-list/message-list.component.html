@@ -1,0 +1,16 @@
+<div class="contact-profile">
+  <img [src]="contact.avatar" alt="contact.name">
+  <p>{{ contact.name }}</p>
+  <!-- <div class="social-media">
+    <button mat-icon-button><mat-icon>facebook</mat-icon></button>
+    <button mat-icon-button><mat-icon>twitter</mat-icon></button>
+    <button mat-icon-button><mat-icon>instagram</mat-icon></button>
+  </div> -->
+</div>
+
+<div class="messages" #messagesContainer>
+  <div *ngFor="let message of messages" class="message" [class.sent]="message.sender === 'me'" [class.replies]="message.sender === 'them'">
+    <img [src]="message.avatar" alt="">
+    <p>{{ message.text }}</p>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="instances-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <h3>Instâncias</h3>
+      </mat-card-title>
+      <!-- <mat-card-subtitle>
+        Status de vinculação das instâncias
+      </mat-card-subtitle> -->
+    </mat-card-header>
+    <mat-card-content>
+      <div class="search-bar">
+        <app-search (setSelectText)="filterInstances()" [showBtSearch]="false"></app-search>
+      </div>
+
+      <div class="filter-section">
+        <mat-button-toggle-group [(ngModel)]="statusFilter" (change)="filterInstances()"
+          aria-label="Filtrar por status">
+          <mat-button-toggle value="all">Todas</mat-button-toggle>
+          <mat-button-toggle value="vinculated">Vinculadas</mat-button-toggle>
+          <mat-button-toggle value="not-vinculated">Não Vinculadas</mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <div class="actions">
+          <button mat-icon-button color="default" [disabled]="isLoading" (click)="refreshList()">
+            <ng-container *ngIf="!isLoading">
+              <mat-icon>refresh</mat-icon>
+            </ng-container>
+            <ng-container *ngIf="isLoading">
+              <mat-spinner diameter="24" class="white"></mat-spinner>
+            </ng-container>
+          </button>
+          <button mat-icon-button color="default" class="btn-new-session" (click)="newSession()">
+            <mat-icon>add</mat-icon>
+          </button>
+          <button mat-icon-button color="default" class="btn-new-session" (click)="newConnexion()">
+            <mat-icon>done_all</mat-icon>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Lista de instâncias -->
+      <mat-list class="instances-list">
+        <!-- <div *ngIf="instances.length === 0" class="no-results">
+          <mat-icon>search_off</mat-icon>
+          <p>Nenhuma instância encontrada</p>
+        </div> -->
+
+        <mat-list-item *ngFor="let item of instances" class="instance-item">
+          <div class="instance-row">
+            <div class="instance-info">
+              <div mat-list-icon class="instance-avatar" [ngClass]="{'vinculated': item.phone_connected}">
+                <mat-icon *ngIf="item.phone_connected">check_circle</mat-icon>
+                <mat-icon *ngIf="!item.phone_connected">radio_button_unchecked</mat-icon>
+              </div>
+
+              <div class="instance-details">
+                <div class="instance-name">{{ item.instance_key }}</div>
+                <div class="instance-meta">
+                  <span class="meta-item">
+                    <mat-icon>dns</mat-icon>
+                    <!-- {{ instance. }} -->
+                  </span>
+                  <!-- <span class="meta-item">
+                  <mat-icon>calendar_today</mat-icon>
+                  {{ instance.createdAt | date:'dd/MM/yyyy' }}
+                </span>
+                <span class="meta-item" *ngIf="instance.vinculatedDate">
+                  <mat-icon>link</mat-icon>
+                  Vinculado em: {{ instance.vinculatedDate | date:'dd/MM/yyyy' }}
+                </span> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="status-badge">
+              <mat-chip [color]="item.phone_connected ? 'primary' : 'warn'" selected>
+                {{ item.phone_connected ? 'Vinculado' : 'Não Vinculado' }}
+              </mat-chip>
+            </div>
+
+            <!-- Ações -->
+            <div class="instance-actions">
+              <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Ações">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="viewDetails(item)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>Ver detalhes</span>
+                </button>
+                <button mat-menu-item (click)="toggleVinculation(item)" *ngIf="!item.phone_connected">
+                  <mat-icon>link</mat-icon>
+                  <span>Vincular</span>
+                </button>
+                <button mat-menu-item (click)="toggleVinculation(item)" *ngIf="item.phone_connected">
+                  <mat-icon>link_off</mat-icon>
+                  <span>Desvincular</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="editInstance(item)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Editar</span>
+                </button>
+                <button mat-menu-item (click)="deleteInstance(item)" class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Excluir</span>
+                </button>
+              </mat-menu>
+            </div>
+          </div>
+        </mat-list-item>
+
+      </mat-list>
+
+      <mat-paginator [length]="filteredInstances.length" [pageSize]="10" [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons aria-label="Selecionar página">
+      </mat-paginator>
+
+      <!-- <div class="counters">
+        <div class="counter-item">
+          <span class="counter-label">Total:</span>
+          <span class="counter-value">{{ instances.length }}</span>
+        </div>
+        <div class="counter-item">
+          <span class="counter-label">Vinculadas:</span>
+          <span class="counter-value vinculated-counter">{{ vinculatedCount }}</span>
+        </div>
+        <div class="counter-item">
+          <span class="counter-label">Não Vinculadas:</span>
+          <span class="counter-value not-vinculated-counter">{{ notVinculatedCount }}</span>
+        </div>
+      </div> -->
+    </mat-card-content>
+  </mat-card>
+</div>
